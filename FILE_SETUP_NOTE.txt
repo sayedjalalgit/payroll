@@ -1,0 +1,71 @@
+IMPORTANT: File Structure Setup
+================================
+
+After extracting the files, you need to organize them correctly:
+
+STEP 1: Create the correct folder structure
+--------------------------------------------
+Your project folder should look like this:
+
+payroll-generator/
+├── app/
+│   ├── page.js          ← Copy from app-new/page.js
+│   ├── layout.js        ← Already in app/
+│   ├── globals.css      ← Already in app/
+│   └── api/
+│       ├── payroll/
+│       │   └── generate/
+│       │       └── route.js
+│       └── employees/
+│           └── route.js
+├── components/
+│   └── PayrollGeneratorApp.jsx
+├── package.json
+├── next.config.js
+├── tailwind.config.js
+├── postcss.config.js
+└── .gitignore
+
+STEP 2: Important File Moves
+-----------------------------
+1. Copy app-new/page.js to app/page.js
+   (Replace the existing app/page.js)
+
+2. Make sure components/PayrollGeneratorApp.jsx exists
+   (This is the main component - 1000+ lines)
+
+3. Verify API routes are in correct locations:
+   - app/api/payroll/generate/route.js
+   - app/api/employees/route.js
+
+STEP 3: Install and Run
+------------------------
+npm install
+npm run dev
+
+Then open: http://localhost:3000
+
+TROUBLESHOOTING:
+----------------
+If you see "Module not found: PayrollGeneratorApp":
+→ Make sure components/PayrollGeneratorApp.jsx exists
+→ Check app/page.js imports from '../components/PayrollGeneratorApp'
+
+If API doesn't work:
+→ Verify files are in app/api/ folders
+→ Check folder names match exactly (payroll/generate/route.js)
+
+QUICK CHECK:
+------------
+Before running, verify these files exist:
+□ components/PayrollGeneratorApp.jsx (Main component)
+□ app/page.js (Uses PayrollGeneratorApp)
+□ app/api/payroll/generate/route.js (Payroll API)
+□ app/api/employees/route.js (Employee API)
+□ package.json (Dependencies)
+
+If all files are present, run:
+npm install
+npm run dev
+
+And you're ready! 🚀
